@@ -20,13 +20,16 @@ public class Minimax {
         int result = checkWin(board);
         // Base Case
         if (result != 0) {
-            return result;
+            return result > 0 ? (10 - depth) : (depth - 10); // @SimpleChap fix
         }
 
         // Depth is 9 since that's the amount of moves available in an empty board.
-        if (depth == 9 || checkDraw(board)) {
+
+        // @SimpleChap fix
+        if (checkDraw(board)) {
             return 0;
         }
+
         // Base case up to hereeee
 
         if (maximizingPlayer) {
@@ -40,7 +43,7 @@ public class Minimax {
                         maxEval = Math.max(maxEval, eval);
                         alpha = Math.max(alpha, eval);
                         if (beta <= alpha) {
-                            break;
+                            return maxEval; // @SimpleChap
                         }
                     }
                 }
@@ -57,7 +60,7 @@ public class Minimax {
                         minEval = Math.min(minEval, eval);
                         beta = Math.min(beta, eval);
                         if (beta <= alpha) {
-                            break;
+                            return minEval; // @SimpleChap
                         }
                     }
                 }

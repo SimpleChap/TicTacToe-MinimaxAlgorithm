@@ -72,6 +72,21 @@ public class TicTacToeAI {
      */
     public void AIMove(JButton[][] board, int depth){
         Minimax minimax = new Minimax();
+        // Win-now shortcut: if any AI move wins immediately, take it. @Simple Chap
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j].getText().isEmpty()) {
+                    board[i][j].setText("O");
+                    if (minimax.checkWin(board) == 1) {
+                        board[i][j].setEnabled(false);
+                        playerMove = true;
+                        return;
+                    }
+                    board[i][j].setText("");
+                }
+            }
+        }
+
         int bestEval = Integer.MIN_VALUE;
         int bestRow = -1;
         int bestColumn = -1;
@@ -80,7 +95,7 @@ public class TicTacToeAI {
             for(int j = 0; j < board[i].length; j++){
                 if(board[i][j].getText().isEmpty()){
                     board[i][j].setText("O");
-                    int eval = minimax.evaluate(board, depth, Integer.MIN_VALUE, Integer.MAX_VALUE, false);
+                    int eval = minimax.evaluate(board, depth + 1, Integer.MIN_VALUE, Integer.MAX_VALUE, false); //@SimpleChap
                     board[i][j].setText("");
                     if(eval > bestEval){
                         bestEval = eval;
